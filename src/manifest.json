@@ -1,0 +1,16 @@
+{
+	"manifest_version": 1,
+	"id": "io.github.pulsarlens.daily-habits",
+	"app_min_version": "3.0.0",
+	"app_min_version_mobile": "3.1.0",
+	"platforms": ["desktop", "mobile"],
+	"version": "1.0.0",
+	"name": "Daily Habits",
+	"description": "Track daily habits with weekly, monthly and yearly views. Habits and their daily checks are stored in note-level metadata so they sync across desktop and mobile.",
+	"author": "pulsarnomada9",
+	"homepage_url": "https://github.com/pulsarnomada9/Daily-Habit-Tracker",
+	"repository_url": "https://github.com/pulsarnomada9/Daily-Habit-Tracker",
+	"keywords": ["habits", "tracker", "productivity", "streak"],
+	"categories": ["productivity", "personal knowledge management"],
+	"icons": {}
+}

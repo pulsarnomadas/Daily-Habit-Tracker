@@ -1,0 +1,229 @@
+/* Daily Habits panel styles. Uses Joplin theme CSS variables with fallbacks so
+   it blends in on both desktop and mobile, light and dark. */
+
+:root {
+	--dh-bg: var(--joplin-background-color, #ffffff);
+	--dh-fg: var(--joplin-color, #222222);
+	--dh-faint: var(--joplin-color-faded, #888888);
+	--dh-border: var(--joplin-divider-color, #dddddd);
+	--dh-accent: var(--joplin-color-correct, #2e7d32);
+	--dh-hover: var(--joplin-background-color-hover3, rgba(0, 0, 0, 0.06));
+	--dh-card: var(--joplin-background-color2, rgba(0, 0, 0, 0.03));
+}
+
+* { box-sizing: border-box; }
+
+html, body { height: 100%; }
+
+body {
+	margin: 0;
+	font-family: var(--joplin-font-family, sans-serif);
+	font-size: var(--joplin-font-size, 14px);
+	color: var(--dh-fg);
+	background: var(--dh-bg);
+	/* Joplin panel webviews don't always provide a scroll region, so own it
+	   here - otherwise tall content (e.g. many habits in the yearly view) is
+	   clipped instead of scrolling. */
+	overflow-y: auto;
+	overflow-x: hidden;
+}
+
+#root { padding: 10px; }
+
+.dh-header {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 8px;
+	margin-bottom: 12px;
+}
+.dh-title { font-size: 1.25em; font-weight: 700; margin-right: auto; }
+
+.dh-tabs { display: flex; gap: 4px; flex-wrap: wrap; }
+.dh-tab {
+	border: 1px solid var(--dh-border);
+	background: transparent;
+	color: var(--dh-fg);
+	padding: 5px 10px;
+	border-radius: 6px;
+	cursor: pointer;
+	font-size: 0.9em;
+}
+.dh-tab.active { background: var(--dh-accent); color: #fff; border-color: var(--dh-accent); }
+
+.dh-btn {
+	border: 1px solid var(--dh-border);
+	background: transparent;
+	color: var(--dh-fg);
+	padding: 5px 10px;
+	border-radius: 6px;
+	cursor: pointer;
+}
+.dh-btn.primary { background: var(--dh-accent); color: #fff; border-color: var(--dh-accent); }
+.dh-btn:hover { background: var(--dh-hover); }
+.dh-btn.primary:hover { opacity: 0.9; background: var(--dh-accent); }
+
+.dh-subhead { color: var(--dh-faint); font-size: 0.9em; margin-bottom: 8px; }
+
+/* Printable "HABIT TRACKER" header */
+.dh-tracker-head {
+	display: flex; align-items: flex-end; justify-content: space-between; gap: 12px;
+	margin: 2px 0 14px; padding-bottom: 8px; border-bottom: 2px solid var(--dh-fg);
+}
+.dh-tracker-title { font-size: 1.5em; font-weight: 700; letter-spacing: 0.16em; }
+.dh-tracker-meta { text-align: right; font-size: 0.8em; letter-spacing: 0.08em; text-transform: uppercase; color: var(--dh-faint); }
+.dh-tracker-sub { margin-top: 2px; }
+
+.dh-empty {
+	border: 1px dashed var(--dh-border);
+	border-radius: 8px;
+	padding: 24px;
+	text-align: center;
+	color: var(--dh-faint);
+}
+
+/* Grid tables (weekly / monthly) */
+.dh-scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+table.dh-grid { border-collapse: collapse; width: 100%; }
+table.dh-grid th, table.dh-grid td {
+	border: 1px solid var(--dh-border);
+	text-align: center;
+	padding: 4px;
+	white-space: nowrap;
+}
+table.dh-grid th { font-weight: 600; font-size: 0.85em; color: var(--dh-faint); }
+.dh-habitcol {
+	position: sticky;
+	left: 0;
+	z-index: 2;
+	background: var(--dh-bg);
+	text-align: left !important;
+	min-width: 120px;
+	max-width: 160px;
+}
+th.dh-habitcol { z-index: 3; }
+.dh-habitname { display: flex; align-items: center; gap: 6px; overflow: hidden; }
+.dh-swatch { width: 10px; height: 10px; border-radius: 50%; flex: 0 0 auto; }
+.dh-habitlabel { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.dh-namecheck { margin-left: auto; flex: 0 0 auto; color: var(--dh-accent); font-weight: 700; padding-left: 6px; }
+.dh-day { width: 30px; }
+.dh-today { background: var(--dh-hover); }
+
+/* Tracker-styled weekly table (the printable look) */
+.dh-habithead { text-transform: uppercase; letter-spacing: 0.14em; font-weight: 600; }
+table.dh-tracker td, table.dh-tracker th { height: 30px; }
+table.dh-tracker th { text-transform: uppercase; }
+.dh-actcol { width: 28px; }
+
+/* Responsive weekday headers: narrow letter by default, widening to short then
+   full names as the panel gets wider. */
+.dh-wdh { padding-left: 8px; padding-right: 8px; }
+.dh-wd-long, .dh-wd-short { display: none; }
+.dh-wd-narrow { display: inline; }
+@media (min-width: 480px) {
+	.dh-wd-narrow { display: none; }
+	.dh-wd-short { display: inline; }
+}
+@media (min-width: 760px) {
+	.dh-wd-short { display: none; }
+	.dh-wd-long { display: inline; }
+}
+
+/* Monthly view: one row per habit, day cells flow and wrap to fit width */
+.dh-mtable { border: 1px solid var(--dh-border); border-radius: 6px; overflow: hidden; }
+.dh-mrow { display: flex; align-items: center; gap: 10px; padding: 6px 8px; border-bottom: 1px solid var(--dh-border); }
+.dh-mrow:last-child { border-bottom: none; }
+.dh-mhead { font-size: 0.85em; color: var(--dh-faint); }
+.dh-mname { flex: 0 0 130px; max-width: 130px; }
+.dh-mname .dh-habitname { font-weight: 600; }
+.dh-mdays { flex: 1; display: flex; flex-wrap: wrap; gap: 4px; }
+.dh-mdays-head { flex: 1; letter-spacing: 0.08em; }
+.dh-mact { flex: 0 0 auto; width: 56px; }
+.dh-mday {
+	width: 28px; height: 28px; display: flex; align-items: center; justify-content: center;
+	font-size: 0.75em; border: 1px solid var(--dh-border); border-radius: 4px;
+	cursor: pointer; user-select: none;
+}
+.dh-mday.on { color: #fff; border-color: transparent; }
+.dh-mday.today { outline: 2px solid var(--dh-accent); outline-offset: -2px; }
+@media (max-width: 420px) { .dh-mname, .dh-mdays-head { flex-basis: 90px; max-width: 90px; } }
+
+/* Checkbox cell */
+.dh-cell { cursor: pointer; user-select: none; }
+.dh-check {
+	display: inline-block;
+	width: 18px; height: 18px;
+	line-height: 18px;
+	border-radius: 4px;
+	border: 1px solid var(--dh-border);
+}
+.dh-check.on { color: #fff; border-color: transparent; }
+
+.dh-rowactions { display: flex; gap: 4px; justify-content: center; }
+.dh-icon-btn {
+	border: none; background: transparent; cursor: pointer;
+	color: var(--dh-faint); font-size: 0.95em; padding: 2px 5px; border-radius: 4px;
+}
+.dh-icon-btn:hover { background: var(--dh-hover); color: var(--dh-fg); }
+
+/* Yearly view: 12 month calendars (4 per row, 2 on narrow panels) with a
+   colored dot per habit done that day, then a colour-code legend. */
+.dh-months-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+@media (max-width: 520px) { .dh-months-grid { grid-template-columns: repeat(2, 1fr); } }
+.dh-ymonth { min-width: 0; }
+.dh-ymonth-label { font-size: 0.85em; font-weight: 600; text-align: center; margin-bottom: 4px; }
+.dh-ycal { display: grid; grid-template-columns: repeat(7, 1fr); gap: 2px; }
+.dh-ydow { margin-bottom: 2px; }
+.dh-ydowcell { text-align: center; font-size: 0.62em; color: var(--dh-faint); }
+.dh-yblank { aspect-ratio: 1; }
+.dh-yday {
+	aspect-ratio: 1; border: 1px solid var(--dh-border); border-radius: 3px;
+	display: flex; flex-direction: column; align-items: center; justify-content: flex-start;
+	padding: 1px; overflow: hidden;
+}
+.dh-yday.today { outline: 2px solid var(--dh-accent); outline-offset: -2px; }
+.dh-ynum { font-size: 0.6em; line-height: 1; color: var(--dh-faint); }
+.dh-ydots { display: flex; flex-wrap: wrap; gap: 1px; justify-content: center; margin-top: 1px; }
+.dh-ydot { width: 5px; height: 5px; border-radius: 50%; }
+
+.dh-legend { margin-top: 16px; padding-top: 10px; border-top: 1px solid var(--dh-border); }
+.dh-legend-title { text-transform: uppercase; letter-spacing: 0.12em; font-size: 0.8em; color: var(--dh-faint); margin-bottom: 8px; }
+.dh-legend-items { display: flex; flex-wrap: wrap; gap: 6px 16px; }
+.dh-legend-item { display: flex; align-items: center; gap: 6px; font-size: 0.9em; }
+
+/* Overview cards */
+.dh-cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); gap: 10px; }
+.dh-summary {
+	border: 1px solid var(--dh-border); border-radius: 8px; padding: 10px 12px;
+	margin-bottom: 12px; background: var(--dh-card);
+}
+.dh-summary .big { font-size: 1.6em; font-weight: 700; }
+.dh-card { border: 1px solid var(--dh-border); border-radius: 8px; padding: 10px 12px; }
+.dh-card h4 { margin: 0 0 8px; display: flex; align-items: center; gap: 6px; }
+.dh-stat { display: flex; justify-content: space-between; font-size: 0.9em; padding: 2px 0; }
+.dh-stat .label { color: var(--dh-faint); }
+
+/* Modal */
+.dh-modal-backdrop {
+	position: fixed; inset: 0; background: rgba(0, 0, 0, 0.45);
+	display: flex; align-items: center; justify-content: center; z-index: 100;
+}
+.dh-modal {
+	background: var(--dh-bg); color: var(--dh-fg);
+	border-radius: 10px; padding: 18px; width: min(360px, 92vw);
+	box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);
+}
+.dh-modal h3 { margin: 0 0 14px; }
+.dh-field { margin-bottom: 12px; display: flex; flex-direction: column; gap: 4px; }
+.dh-field label { font-size: 0.85em; color: var(--dh-faint); }
+.dh-field input, .dh-field select {
+	padding: 7px 8px; border: 1px solid var(--dh-border); border-radius: 6px;
+	background: var(--dh-bg); color: var(--dh-fg); font-size: 1em;
+}
+.dh-freq { display: flex; gap: 8px; }
+.dh-freq input { width: 70px; }
+.dh-freq select { flex: 1; }
+.dh-swatches { display: flex; gap: 6px; flex-wrap: wrap; }
+.dh-swatch-pick { width: 24px; height: 24px; border-radius: 50%; cursor: pointer; border: 2px solid transparent; }
+.dh-swatch-pick.sel { border-color: var(--dh-fg); }
+.dh-modal-actions { display: flex; justify-content: flex-end; gap: 8px; margin-top: 16px; }
