@@ -7,8 +7,14 @@ your devices.
 
 - **Author:** pulsarnomada9
 - **Repository:** https://github.com/pulsarnomadas/Daily-Habit-Tracker
+- **npm:** https://www.npmjs.com/package/joplin-plugin-daily-habits
 - **Plugin ID:** `io.github.pulsarlens.daily-habits`
 - **License:** MIT
+
+![Weekly view of the Daily Habits panel](docs/preview-weekly.svg)
+
+> _The image above is an illustrative mockup of the Weekly view. Replace
+> `docs/preview-weekly.svg` with a real screenshot from your Joplin once installed._
 
 ---
 

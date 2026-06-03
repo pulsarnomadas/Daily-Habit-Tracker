@@ -1,0 +1,84 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="860" height="420" viewBox="0 0 860 420" font-family="Segoe UI, Helvetica, Arial, sans-serif">
+  <rect x="8" y="8" width="844" height="404" rx="12" fill="#fdfaf3" stroke="#e6dfd0"/>
+
+  <!-- app chrome: title + tabs + add button -->
+  <text x="28" y="42" font-size="22" font-weight="700" fill="#3a3a3a">Daily Habits</text>
+  <rect x="360" y="26" width="70" height="28" rx="8" fill="#2e7d32"/>
+  <text x="395" y="45" font-size="13" fill="#ffffff" text-anchor="middle">Weekly</text>
+  <text x="470" y="45" font-size="13" fill="#8a8a8a">Monthly</text>
+  <text x="548" y="45" font-size="13" fill="#8a8a8a">Yearly</text>
+  <text x="612" y="45" font-size="13" fill="#8a8a8a">Overview</text>
+  <rect x="738" y="26" width="96" height="28" rx="8" fill="#2e7d32"/>
+  <text x="786" y="45" font-size="13" fill="#ffffff" text-anchor="middle">+ Habit</text>
+
+  <!-- tracker header -->
+  <text x="28" y="94" font-size="26" font-weight="700" fill="#3a3a3a" letter-spacing="3">HABIT TRACKER</text>
+  <text x="834" y="82" font-size="12" fill="#9a9a9a" text-anchor="end" letter-spacing="1">WEEK OF: JUN 1, 2026</text>
+  <text x="834" y="100" font-size="12" fill="#9a9a9a" text-anchor="end" letter-spacing="1">JUNE 2026</text>
+  <line x1="24" y1="112" x2="836" y2="112" stroke="#3a3a3a" stroke-width="2"/>
+
+  <!-- table grid -->
+  <rect x="24" y="126" width="796" height="258" fill="none" stroke="#ded6c5"/>
+  <!-- horizontal separators (header + 5 rows) -->
+  <line x1="24" y1="164" x2="820" y2="164" stroke="#ded6c5"/>
+  <line x1="24" y1="208" x2="820" y2="208" stroke="#ded6c5"/>
+  <line x1="24" y1="252" x2="820" y2="252" stroke="#ded6c5"/>
+  <line x1="24" y1="296" x2="820" y2="296" stroke="#ded6c5"/>
+  <line x1="24" y1="340" x2="820" y2="340" stroke="#ded6c5"/>
+  <!-- vertical separators -->
+  <line x1="260" y1="126" x2="260" y2="384" stroke="#ded6c5"/>
+  <line x1="340" y1="126" x2="340" y2="384" stroke="#ded6c5"/>
+  <line x1="420" y1="126" x2="420" y2="384" stroke="#ded6c5"/>
+  <line x1="500" y1="126" x2="500" y2="384" stroke="#ded6c5"/>
+  <line x1="580" y1="126" x2="580" y2="384" stroke="#ded6c5"/>
+  <line x1="660" y1="126" x2="660" y2="384" stroke="#ded6c5"/>
+  <line x1="740" y1="126" x2="740" y2="384" stroke="#ded6c5"/>
+
+  <!-- header labels -->
+  <text x="40" y="150" font-size="13" font-weight="600" fill="#777" letter-spacing="2">HABIT</text>
+  <g font-size="13" font-weight="600" fill="#777" text-anchor="middle">
+    <text x="300" y="150">M</text><text x="380" y="150">T</text><text x="460" y="150">W</text>
+    <text x="540" y="150">T</text><text x="620" y="150">F</text><text x="700" y="150">S</text><text x="780" y="150">S</text>
+  </g>
+
+  <!-- rows: swatch + name + achieved check -->
+  <g font-size="14" fill="#3a3a3a">
+    <circle cx="38" cy="186" r="5" fill="#2e7d32"/><text x="50" y="191">Exercise</text>
+    <circle cx="38" cy="230" r="5" fill="#1565c0"/><text x="50" y="235">Read</text>
+    <circle cx="38" cy="274" r="5" fill="#6a1b9a"/><text x="50" y="279">Meditate</text>
+    <circle cx="38" cy="318" r="5" fill="#00838f"/><text x="50" y="323">Water 8 cups</text>
+    <circle cx="38" cy="362" r="5" fill="#ef6c00"/><text x="50" y="367">Journal</text>
+  </g>
+  <g font-size="14" font-weight="700" fill="#2e7d32" text-anchor="end">
+    <text x="250" y="191">&#10003;</text>
+    <text x="250" y="235">&#10003;</text>
+    <text x="250" y="279">&#10003;</text>
+    <text x="250" y="323">&#10003;</text>
+  </g>
+
+  <!-- checked day cells (colored squares with white tick) -->
+  <g fill="#ffffff" font-size="15" text-anchor="middle">
+    <!-- Exercise (M,W,F) -->
+    <rect x="288" y="174" width="24" height="24" rx="4" fill="#2e7d32"/><text x="300" y="191">&#10003;</text>
+    <rect x="448" y="174" width="24" height="24" rx="4" fill="#2e7d32"/><text x="460" y="191">&#10003;</text>
+    <rect x="608" y="174" width="24" height="24" rx="4" fill="#2e7d32"/><text x="620" y="191">&#10003;</text>
+    <!-- Read (T,Th,Sa) -->
+    <rect x="368" y="218" width="24" height="24" rx="4" fill="#1565c0"/><text x="380" y="235">&#10003;</text>
+    <rect x="528" y="218" width="24" height="24" rx="4" fill="#1565c0"/><text x="540" y="235">&#10003;</text>
+    <rect x="688" y="218" width="24" height="24" rx="4" fill="#1565c0"/><text x="700" y="235">&#10003;</text>
+    <!-- Meditate (M..F) -->
+    <rect x="288" y="262" width="24" height="24" rx="4" fill="#6a1b9a"/><text x="300" y="279">&#10003;</text>
+    <rect x="368" y="262" width="24" height="24" rx="4" fill="#6a1b9a"/><text x="380" y="279">&#10003;</text>
+    <rect x="448" y="262" width="24" height="24" rx="4" fill="#6a1b9a"/><text x="460" y="279">&#10003;</text>
+    <rect x="528" y="262" width="24" height="24" rx="4" fill="#6a1b9a"/><text x="540" y="279">&#10003;</text>
+    <rect x="608" y="262" width="24" height="24" rx="4" fill="#6a1b9a"/><text x="620" y="279">&#10003;</text>
+    <!-- Water (every day) -->
+    <rect x="288" y="306" width="24" height="24" rx="4" fill="#00838f"/><text x="300" y="323">&#10003;</text>
+    <rect x="368" y="306" width="24" height="24" rx="4" fill="#00838f"/><text x="380" y="323">&#10003;</text>
+    <rect x="448" y="306" width="24" height="24" rx="4" fill="#00838f"/><text x="460" y="323">&#10003;</text>
+    <rect x="528" y="306" width="24" height="24" rx="4" fill="#00838f"/><text x="540" y="323">&#10003;</text>
+    <rect x="608" y="306" width="24" height="24" rx="4" fill="#00838f"/><text x="620" y="323">&#10003;</text>
+    <rect x="688" y="306" width="24" height="24" rx="4" fill="#00838f"/><text x="700" y="323">&#10003;</text>
+    <rect x="768" y="306" width="24" height="24" rx="4" fill="#00838f"/><text x="780" y="323">&#10003;</text>
+  </g>
+</svg>
