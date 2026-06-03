@@ -8,8 +8,8 @@
 	"name": "Daily Habits",
 	"description": "Track daily habits with weekly, monthly and yearly views. Habits and their daily checks are stored in note-level metadata so they sync across desktop and mobile.",
 	"author": "pulsarnomada9",
-	"homepage_url": "https://github.com/pulsarnomada9/Daily-Habit-Tracker",
-	"repository_url": "https://github.com/pulsarnomada9/Daily-Habit-Tracker",
+	"homepage_url": "https://github.com/pulsarnomadas/Daily-Habit-Tracker",
+	"repository_url": "https://github.com/pulsarnomadas/Daily-Habit-Tracker",
 	"keywords": ["habits", "tracker", "productivity", "streak"],
 	"categories": ["productivity", "personal knowledge management"],
 	"icons": {}

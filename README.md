@@ -6,7 +6,7 @@ progress in weekly, monthly and yearly views — all stored in your notes and sy
 your devices.
 
 - **Author:** pulsarnomada9
-- **Repository:** https://github.com/pulsarnomada9/Daily-Habit-Tracker
+- **Repository:** https://github.com/pulsarnomadas/Daily-Habit-Tracker
 - **Plugin ID:** `io.github.pulsarlens.daily-habits`
 - **License:** MIT
 
@@ -118,7 +118,7 @@ merged it becomes searchable in-app.
 ## Contributing
 
 Issues and pull requests are welcome at
-https://github.com/pulsarnomada9/Daily-Habit-Tracker. Run `npm run dist` and load the
+https://github.com/pulsarnomadas/Daily-Habit-Tracker. Run `npm run dist` and load the
 plugin as a *development plugin* (Options → Plugins → Advanced → development plugins path)
 to test changes locally.
 

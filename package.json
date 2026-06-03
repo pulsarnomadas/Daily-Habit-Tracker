@@ -3,13 +3,13 @@
   "version": "1.0.0",
   "description": "Track daily habits in Joplin with weekly, monthly and yearly views. Works on desktop and mobile.",
   "author": "pulsarnomada9",
-  "homepage": "https://github.com/pulsarnomada9/Daily-Habit-Tracker",
+  "homepage": "https://github.com/pulsarnomadas/Daily-Habit-Tracker",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/pulsarnomada9/Daily-Habit-Tracker.git"
+    "url": "git+https://github.com/pulsarnomadas/Daily-Habit-Tracker.git"
   },
   "bugs": {
-    "url": "https://github.com/pulsarnomada9/Daily-Habit-Tracker/issues"
+    "url": "https://github.com/pulsarnomadas/Daily-Habit-Tracker/issues"
   },
   "scripts": {
     "dist": "webpack --env joplin-plugin-config=buildMain && webpack --env joplin-plugin-config=buildExtraScripts && webpack --env joplin-plugin-config=createArchive",
